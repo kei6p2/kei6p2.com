@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>けい | kei6p2.com</title>
+<meta name="description" content="けい（kei_6p2）のプロフィールサイト。ゲームとアニメが好きで、Discordコミュニティ「ゲーマーさん家」と専属Bot「ゲマ家 Bot」を運営しています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="けい | kei6p2.com">
+<meta property="og:description" content="ゲームとアニメとものづくり。Discordコミュニティ「ゲーマーさん家」運営中。">
+<meta property="og:url" content="https://kei6p2.com/">
+<meta property="og:image" content="https://kei6p2.com/images/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="images/icon.png">
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var saved = null;
+  try { saved = localStorage.getItem("kei6p2-theme"); } catch(e) {}
+  var dark = saved ? saved === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+})();
+</script>
+<style>
+:root{
+  --bg:#f4f9ff; --card:#ffffff; --ink:#0f2942; --muted:#5b7691;
+  --sky:#0ea5e9; --sky-dark:#0284c7; --sky-soft:#e0f2fe; --border:rgba(14,165,233,.18);
+  --shadow:0 8px 28px rgba(2,132,199,.08),0 1px 3px rgba(15,41,66,.05);
+}
+:root[data-theme="dark"]{
+    --bg:#07131f; --card:#0d2135; --ink:#eaf6ff; --muted:#7fa3c2;
+    --sky:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:rgba(14,165,233,.14); --border:rgba(125,211,252,.2);
+    --shadow:0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); line-height:1.8;
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  background:
+    radial-gradient(960px 460px at 78% -120px, rgba(125,211,252,.42), transparent 68%),
+    radial-gradient(640px 360px at 12% 8%, rgba(186,230,253,.45), transparent 65%),
+    linear-gradient(180deg, var(--bg), var(--bg));
+  background-attachment:fixed;
+}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+.hero{text-align:center;padding:24px 0 8px}
+.hero img.icon{width:168px;height:168px;border-radius:50%;object-fit:cover;background:#fff;
+  border:3px solid var(--sky);box-shadow:0 0 0 6px var(--sky-soft),var(--shadow)}
+.hero h1{font-size:2.2rem;margin:18px 0 2px;letter-spacing:.04em}
+.hero .handle{color:var(--sky-dark);font-weight:600;margin:0}
+.hero .tagline{color:var(--muted);margin:10px auto 0;max-width:32em}
+section{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  box-shadow:var(--shadow);padding:26px 28px;margin-top:24px}
+section h2{font-size:1.15rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+section h2::before{content:"";width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);flex-shrink:0}
+section p{margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--sky-soft);color:var(--sky-dark);border-radius:999px;
+  padding:4px 14px;font-size:.88rem;font-weight:600}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.links a{display:block;text-align:center;text-decoration:none;font-weight:600;
+  color:var(--ink);background:var(--sky-soft);border:1px solid var(--border);
+  border-radius:14px;padding:12px 8px;transition:transform .12s ease,box-shadow .15s ease}
+.links a:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.community{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.community img.illust{width:160px;height:160px;border-radius:20px;object-fit:contain;background:#fff;
+  border:1px solid var(--border);box-shadow:var(--shadow)}
+.community .body{flex:1;min-width:240px}
+.btn{display:inline-block;margin-top:12px;text-decoration:none;color:#fff;font-weight:700;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);border-radius:999px;padding:11px 26px;
+  box-shadow:0 6px 16px rgba(14,165,233,.28);transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.work{border-top:1px solid var(--border);padding:14px 0 4px}
+.work:first-of-type{border-top:none;padding-top:2px}
+.work h3{margin:0 0 4px;font-size:1rem}
+.work h3 a{color:var(--sky-dark);text-decoration:none}
+.work h3 a:hover{text-decoration:underline}
+.work p{color:var(--muted);font-size:.94rem;margin:2px 0 8px}
+.note{color:var(--muted);font-size:.88rem}
+
+html{scroll-behavior:smooth}
+body{transition:background-color .3s ease,color .3s ease}
+section{transition:transform .25s ease,box-shadow .25s ease,background-color .3s ease}
+section:hover{transform:translateY(-3px)}
+.chip{transition:transform .15s ease}
+.chip:hover{transform:translateY(-2px) scale(1.05)}
+.btn:active,.links a:active{transform:scale(.97)}
+.work h3 a{transition:color .15s ease}
+
+/* ページ内ナビ */
+nav.pagenav{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;gap:6px;
+  justify-content:center;margin:18px 0 4px;padding:8px;
+  background:var(--card);
+  background:color-mix(in srgb,var(--card) 82%,transparent);
+  border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav.pagenav a{color:var(--sky-dark);text-decoration:none;font-weight:600;font-size:.9rem;
+  padding:5px 14px;border-radius:999px;transition:background-color .15s ease,transform .15s ease}
+nav.pagenav a:hover{background:var(--sky-soft);transform:translateY(-1px)}
+section[id]{scroll-margin-top:84px}
+
+/* テーマ切替 */
+#theme-toggle{position:fixed;top:16px;right:16px;z-index:30;width:44px;height:44px;
+  border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--sky-dark);
+  font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .2s ease,background-color .3s ease}
+#theme-toggle:hover{transform:rotate(20deg) scale(1.08)}
+
+/* スクロールで現れる */
+.js .reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ヒーローの泡 */
+.hero{position:relative;overflow:hidden;border-radius:24px}
+.hero .bubble{position:absolute;bottom:-40px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(125,211,252,.35) 55%,rgba(56,189,248,.12));
+  border:1px solid rgba(125,211,252,.45);animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  12%{opacity:.85}
+  85%{opacity:.6}
+  100%{transform:translateY(-420px) translateX(18px);opacity:0}
+}
+.hero .icon-wrap{position:relative;display:inline-block}
+.hero img.icon{cursor:pointer;position:relative;z-index:1}
+.hero img.icon.bounce{animation:bounce .55s cubic-bezier(.28,.84,.42,1)}
+@keyframes bounce{
+  0%{transform:scale(1,1)} 25%{transform:scale(.88,1.12) translateY(-14px)}
+  45%{transform:scale(1.08,.9)} 65%{transform:scale(.96,1.05) translateY(-5px)}
+  100%{transform:scale(1,1)}
+}
+#tap-count{position:absolute;right:-8px;bottom:-4px;z-index:2;min-width:28px;height:28px;
+  padding:0 7px;border-radius:999px;background:linear-gradient(135deg,#38bdf8,#0284c7);
+  color:#fff;font-size:.8rem;font-weight:700;line-height:28px;text-align:center;
+  box-shadow:0 4px 10px rgba(14,165,233,.35);opacity:0;transform:scale(.5);
+  transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+#tap-count.show{opacity:1;transform:scale(1)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .reveal{opacity:1;transform:none}
+  .hero .bubble{display:none}
+}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
+</style>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="ライト／ダーク切替"></button>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="icon-wrap"><img class="icon" id="hero-icon" src="images/icon.png" alt="けいのアイコン" title="押してみて"><span id="tap-count" aria-live="polite"></span></span>
+    <h1>けい</h1>
+    <p class="handle">@kei_6p2</p>
+    <p class="tagline">ゲームとアニメが好きで、思いついたら小さなツールやBotを作ってしまう人です。</p>
+  </header>
+
+  <nav class="pagenav" aria-label="ページ内ナビゲーション">
+    <a href="#about">自己紹介</a>
+    <a href="#sns">SNS</a>
+    <a href="#community">ゲーマーさん家</a>
+    <a href="#works">制作物</a>
+  </nav>
+
+  <section id="about" class="reveal">
+    <h2>自己紹介</h2>
+    <p>けいです。ゲームをしたり、アニメを見たり、音楽を聴いたりしながら、気が向いたときに小さなツールやBotを作っています。</p>
+    <p>作ったものは自分と仲間うちで使うのが基本ですが、役に立ちそうなものはGitHubで公開することもあります。このサイトは、そんな活動の入り口として置いています。</p>
+    <div class="chips">
+      <span class="chip">ゲーム</span>
+      <span class="chip">アニメ</span>
+      <span class="chip">音楽</span>
+      <span class="chip">Discord Bot開発</span>
+      <span class="chip">ガジェット</span>
+    </div>
+  </section>
+
+  <section id="sns" class="reveal">
+    <h2>SNS</h2>
+    <div class="links">
+      <a href="https://lit.link/kei6p2" target="_blank" rel="noopener">Lit.link</a>
+      <a href="https://www.instagram.com/kei_6p2" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@kei_6p2" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@kei_6p2" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.geartics.com/kei_6p2" target="_blank" rel="noopener">Geartics</a>
+    </div>
+  </section>
+
+  <section id="community" class="reveal">
+    <h2>ゲーマーさん家</h2>
+    <div class="community">
+      <img class="illust" src="images/illustration.png" alt="ゲーマーさん家のイラスト">
+      <div class="body">
+        <p>Discordコミュニティ「ゲーマーさん家」を運営しています。ゲームの話をしたり、ボイスチャットで音楽を流したりする、ゆるい集まりです。</p>
+        <p>専属Bot「ゲマ家 Bot」が、サポートチケットや荒らし対策、音楽再生、読み上げなどを担当しています。Botと管理サイトは自作で、日々少しずつ育てています。</p>
+        <a class="btn" href="https://discord.gg/ycdtxjEXph" target="_blank" rel="noopener">Discordに参加する</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="reveal">
+    <h2>制作物</h2>
+    <div class="work">
+      <h3><a href="https://github.com/kei6p2/steam-sale-notify-discord" target="_blank" rel="noopener">Steamセール通知（discord.py Cog）</a></h3>
+      <p>Steamの大型セールの開始・終了前日と、月1回のダイジェストをDiscordに通知する機能。MITライセンスで公開中です。</p>
+    </div>
+    <div class="work">
+      <h3>ゲマ家 Bot</h3>
+      <p>ゲーマーさん家専属のサポート／モデレーションBot。チケット、自動モデレーション、音楽・読み上げ、Web管理サイトまで自作しています。</p>
+    </div>
+  </section>
+
+
+  <footer>© けい（kei_6p2） / kei6p2.com</footer>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // テーマ切替（選択を記憶）
+  var btn = document.getElementById("theme-toggle");
+  function paintBtn(){ btn.textContent = root.dataset.theme === "dark" ? "☀️" : "🌙"; }
+  paintBtn();
+  btn.addEventListener("click", function(){
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("kei6p2-theme", next); } catch(e) {}
+    paintBtn();
+  });
+
+  // スクロールでふわっと現れる
+  var targets = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    targets.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  // ヒーローの泡（控えめに12個）
+  if (!reduced) {
+    var hero = document.querySelector(".hero");
+    for (var i = 0; i < 12; i++) {
+      var b = document.createElement("span");
+      b.className = "bubble";
+      var size = 8 + Math.random() * 26;
+      b.style.width = b.style.height = size.toFixed(0) + "px";
+      b.style.left = (Math.random() * 96).toFixed(1) + "%";
+      b.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + "s";
+      b.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
+      hero.appendChild(b);
+    }
+  }
+
+  // アイコンを押すと跳ねて回数表示
+  var icon = document.getElementById("hero-icon");
+  var badge = document.getElementById("tap-count");
+  var taps = 0;
+  icon.addEventListener("click", function(){
+    taps++;
+    badge.textContent = taps;
+    badge.classList.add("show");
+    if (!reduced) {
+      icon.classList.remove("bounce");
+      void icon.offsetWidth; // アニメーション再開のため
+      icon.classList.add("bounce");
+    }
+  });
+})();
+</script>
+</body>
+</html>
