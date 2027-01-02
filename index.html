@@ -25,29 +25,29 @@
 <style>
 :root{
   --bg:#fdfdff;
-  --ink:#173a52; --muted:#64809a;
+  --ink:#102f47; --muted:#43657f;
   --sky:#38bdf8; --sky-deep:#0284c7; --sky-soft:#e3f4fe;
   --sakura:#f9a8d4; --sakura-deep:#ec4899; --sakura-soft:#fdeef6;
-  --card:rgba(255,255,255,.78);
-  --border:rgba(56,189,248,.22);
+  --card:#ffffff;
+  --border:rgba(2,132,199,.32);
   --shadow:0 10px 34px rgba(56,150,210,.12),0 2px 6px rgba(23,58,82,.05);
   --grad:linear-gradient(120deg,#38bdf8 0%,#7dd3fc 38%,#f9a8d4 78%,#f472b6 100%);
   --hero-grad:linear-gradient(180deg,#bfe9fd 0%,#e8f7ff 42%,#fff5fa 78%,#ffe4f1 100%);
 }
 :root[data-theme="dark"]{
   --bg:#0a1626;
-  --ink:#eaf6ff; --muted:#93b4cc;
+  --ink:#f2f9ff; --muted:#aecadd;
   --sky:#38bdf8; --sky-deep:#7dd3fc; --sky-soft:rgba(56,189,248,.14);
   --sakura:#f9a8d4; --sakura-deep:#f9a8d4; --sakura-soft:rgba(244,114,182,.14);
-  --card:rgba(16,36,58,.72);
-  --border:rgba(125,211,252,.22);
+  --card:#10263e;
+  --border:rgba(125,211,252,.38);
   --shadow:0 10px 34px rgba(0,0,0,.4);
   --hero-grad:linear-gradient(180deg,#0d2c4a 0%,#123453 42%,#2a2140 78%,#3d1f3a 100%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0; color:var(--ink); line-height:1.85;
+  margin:0; color:var(--ink); line-height:1.9; font-size:16.5px;
   font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
   background:
     radial-gradient(900px 480px at 85% -80px, rgba(125,211,252,.45), transparent 68%),
@@ -79,7 +79,7 @@ body{
 .hero .icon-wrap{position:relative;display:inline-block;z-index:2}
 .hero .icon-ring{position:absolute;inset:-9px;border-radius:50%;
   background:conic-gradient(from 0deg,#38bdf8,#bae6fd,#f9a8d4,#f472b6,#38bdf8);
-  animation:spin 14s linear infinite;opacity:.9}
+  opacity:.9}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero img.icon{position:relative;z-index:1;display:block;width:168px;height:168px;
   border-radius:50%;object-fit:cover;background:#fff;cursor:pointer;
@@ -96,11 +96,9 @@ body{
   box-shadow:0 4px 12px rgba(236,72,153,.35);opacity:0;transform:scale(.5);
   transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 #tap-count.show{opacity:1;transform:scale(1)}
-.hero h1{position:relative;z-index:2;font-size:2.5rem;margin:24px 0 0;letter-spacing:.06em;line-height:1.25;
-  background:linear-gradient(100deg,#0284c7,#38bdf8 40%,#ec4899);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#7dd3fc,#38bdf8 40%,#f9a8d4);
-  -webkit-background-clip:text;background-clip:text}
+.hero h1{position:relative;z-index:2;font-size:2.5rem;margin:24px 0 0;letter-spacing:.06em;line-height:1.25;color:#0b4a73}
+:root[data-theme="dark"] .hero h1{color:#eaf6ff}
+.hero h1::after{content:"";display:block;width:72px;height:5px;margin:12px auto 0;border-radius:999px;background:var(--grad)}
 .hero .handle{position:relative;z-index:2;color:var(--sky-deep);font-weight:700;margin:2px 0 0;letter-spacing:.05em}
 .hero .tagline{position:relative;z-index:2;color:var(--muted);margin:12px auto 0;max-width:32em}
 .hero .wave{display:block;width:calc(100% + 48px);margin:34px -24px -1px;height:56px}
@@ -111,18 +109,17 @@ nav.pagenav{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;gap:
   background:var(--card);border:1px solid var(--border);border-radius:999px;
   box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 nav.pagenav a{color:var(--sky-deep);text-decoration:none;font-weight:600;font-size:.9rem;
-  padding:5px 15px;border-radius:999px;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+  padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;transition:background-color .15s ease,color .15s ease,transform .15s ease}
 nav.pagenav a:hover{background:var(--grad);color:#fff;transform:translateY(-1px)}
 section[id]{scroll-margin-top:86px}
 
 /* ===== セクションカード ===== */
 section{position:relative;background:var(--card);border:1px solid var(--border);
   border-radius:26px;box-shadow:var(--shadow);padding:28px 30px;margin-top:24px;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   transition:transform .25s ease,box-shadow .25s ease,background-color .3s ease;overflow:hidden}
 section::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
 section:hover{transform:translateY(-3px)}
-section h2{font-size:1.2rem;margin:2px 0 12px;display:flex;align-items:center;gap:11px;letter-spacing:.03em}
+section h2{font-size:1.28rem;margin:2px 0 12px;display:flex;align-items:center;gap:11px;letter-spacing:.03em}
 section h2::before{content:"";width:15px;height:15px;flex-shrink:0;
   background:linear-gradient(135deg,#fbcfe8,#f472b6);
   border-radius:120% 4% 120% 4%;transform:rotate(-18deg);
@@ -131,18 +128,18 @@ section p{margin:8px 0}
 
 /* チップ：水色と桜色を交互に */
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.chip{border-radius:999px;padding:4px 15px;font-size:.88rem;font-weight:600;
+.chip{border-radius:999px;padding:7px 16px;font-size:.92rem;font-weight:600;
   transition:transform .15s ease}
-.chip:nth-child(odd){background:var(--sky-soft);color:var(--sky-deep);
+.chip:nth-child(odd){background:var(--sky-soft);color:#0369a1;
   border:1px solid rgba(56,189,248,.3)}
-.chip:nth-child(even){background:var(--sakura-soft);color:var(--sakura-deep);
+.chip:nth-child(even){background:var(--sakura-soft);color:#be185d;
   border:1px solid rgba(244,114,182,.3)}
 .chip:hover{transform:translateY(-2px) scale(1.05)}
 
 /* SNSリンク */
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin-top:8px}
 .links a{position:relative;display:block;text-align:center;text-decoration:none;font-weight:600;
-  color:var(--ink);border-radius:16px;padding:13px 8px;
+  color:var(--ink);border-radius:16px;padding:14px 10px;min-height:54px;display:flex;align-items:center;justify-content:center;font-size:1rem;
   background:linear-gradient(160deg,var(--sky-soft),var(--sakura-soft));
   border:1px solid var(--border);
   transition:transform .15s ease,box-shadow .18s ease,color .15s ease}
@@ -158,7 +155,7 @@ section p{margin:8px 0}
 .community .body{flex:1;min-width:240px}
 .btn{display:inline-block;margin-top:14px;text-decoration:none;color:#fff;font-weight:700;
   background:var(--grad);background-size:160% 100%;background-position:0% 0;
-  border-radius:999px;padding:12px 28px;
+  border-radius:999px;padding:14px 32px;min-height:54px;font-size:1.02rem;
   box-shadow:0 8px 20px rgba(56,150,210,.32);
   transition:transform .15s ease,background-position .35s ease,box-shadow .2s ease}
 .btn:hover{transform:translateY(-2px);background-position:100% 0;
@@ -182,26 +179,29 @@ section p{margin:8px 0}
 #theme-toggle:hover{transform:rotate(20deg) scale(1.08)}
 
 /* スクロールで現れる */
-.js .reveal{opacity:0;transform:translateY(28px);
+.js .reveal{opacity:0;transform:translateY(16px);
   transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
 .js .reveal.in{opacity:1;transform:none}
 
 /* 画面全体に舞う桜の花びら */
 .petal-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-4vh;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(251,207,232,.9) 55%,rgba(244,114,182,.6));
+  background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(251,207,232,.62) 55%,rgba(244,114,182,.38));
   border-radius:120% 4% 120% 4%;
   box-shadow:0 1px 5px rgba(219,39,119,.16);
   animation:petal-fall linear infinite;will-change:transform,opacity}
 @keyframes petal-fall{
   0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
-  7%{opacity:.95}
+  7%{opacity:.7}
   25%{transform:translate3d(var(--sway,3vw),26vh,0) rotate(110deg)}
   50%{transform:translate3d(calc(var(--sway,3vw) * -0.7),52vh,0) rotate(215deg)}
-  75%{transform:translate3d(var(--sway,3vw),78vh,0) rotate(320deg);opacity:.85}
+  75%{transform:translate3d(var(--sway,3vw),78vh,0) rotate(320deg);opacity:.55}
   100%{transform:translate3d(calc(var(--sway,3vw) * -0.4),106vh,0) rotate(430deg);opacity:0}
 }
 
+:root[data-theme="dark"] .chip:nth-child(odd){color:#7dd3fc}
+:root[data-theme="dark"] .chip:nth-child(even){color:#f9a8d4}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:38px}
 footer .sakura-line{display:block;margin:0 auto 10px;width:120px;height:3px;border-radius:999px;background:var(--grad)}
 
@@ -335,13 +335,13 @@ footer .sakura-line{display:block;margin:0 auto 10px;width:120px;height:3px;bord
     targets.forEach(function(el){ io.observe(el); });
   }
 
-  // 画面全体に舞う桜の花びら（22枚、横揺れしながらゆっくり落ちる）
+  // 画面全体に舞う桜の花びら（12枚、読みやすさ優先で控えめに）
   if (!reduced) {
     var layer = document.getElementById("petal-layer");
-    for (var i = 0; i < 22; i++) {
+    for (var i = 0; i < 12; i++) {
       var p = document.createElement("span");
       p.className = "petal";
-      var size = 9 + Math.random() * 10;
+      var size = 8 + Math.random() * 7;
       p.style.width = size.toFixed(0) + "px";
       p.style.height = (size * 0.82).toFixed(0) + "px";
       p.style.left = (Math.random() * 98).toFixed(1) + "%";
