@@ -24,143 +24,228 @@
 </script>
 <style>
 :root{
-  --bg:#f4f9ff; --card:#ffffff; --ink:#0f2942; --muted:#5b7691;
-  --sky:#0ea5e9; --sky-dark:#0284c7; --sky-soft:#e0f2fe; --border:rgba(14,165,233,.18);
-  --shadow:0 8px 28px rgba(2,132,199,.08),0 1px 3px rgba(15,41,66,.05);
+  --bg:#fdfdff;
+  --ink:#173a52; --muted:#64809a;
+  --sky:#38bdf8; --sky-deep:#0284c7; --sky-soft:#e3f4fe;
+  --sakura:#f9a8d4; --sakura-deep:#ec4899; --sakura-soft:#fdeef6;
+  --card:rgba(255,255,255,.78);
+  --border:rgba(56,189,248,.22);
+  --shadow:0 10px 34px rgba(56,150,210,.12),0 2px 6px rgba(23,58,82,.05);
+  --grad:linear-gradient(120deg,#38bdf8 0%,#7dd3fc 38%,#f9a8d4 78%,#f472b6 100%);
+  --hero-grad:linear-gradient(180deg,#bfe9fd 0%,#e8f7ff 42%,#fff5fa 78%,#ffe4f1 100%);
 }
 :root[data-theme="dark"]{
-    --bg:#07131f; --card:#0d2135; --ink:#eaf6ff; --muted:#7fa3c2;
-    --sky:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:rgba(14,165,233,.14); --border:rgba(125,211,252,.2);
-    --shadow:0 8px 28px rgba(0,0,0,.35);
+  --bg:#0a1626;
+  --ink:#eaf6ff; --muted:#93b4cc;
+  --sky:#38bdf8; --sky-deep:#7dd3fc; --sky-soft:rgba(56,189,248,.14);
+  --sakura:#f9a8d4; --sakura-deep:#f9a8d4; --sakura-soft:rgba(244,114,182,.14);
+  --card:rgba(16,36,58,.72);
+  --border:rgba(125,211,252,.22);
+  --shadow:0 10px 34px rgba(0,0,0,.4);
+  --hero-grad:linear-gradient(180deg,#0d2c4a 0%,#123453 42%,#2a2140 78%,#3d1f3a 100%);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0; color:var(--ink); line-height:1.8;
+  margin:0; color:var(--ink); line-height:1.85;
   font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
   background:
-    radial-gradient(960px 460px at 78% -120px, rgba(125,211,252,.42), transparent 68%),
-    radial-gradient(640px 360px at 12% 8%, rgba(186,230,253,.45), transparent 65%),
-    linear-gradient(180deg, var(--bg), var(--bg));
+    radial-gradient(900px 480px at 85% -80px, rgba(125,211,252,.45), transparent 68%),
+    radial-gradient(760px 460px at 5% 30%, rgba(249,168,212,.32), transparent 68%),
+    radial-gradient(820px 520px at 95% 78%, rgba(186,230,253,.4), transparent 68%),
+    linear-gradient(180deg,var(--bg),var(--bg));
   background-attachment:fixed;
+  transition:background-color .3s ease,color .3s ease;
+  overflow-x:hidden;
 }
-.wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-.hero{text-align:center;padding:24px 0 8px}
-.hero img.icon{width:168px;height:168px;border-radius:50%;object-fit:cover;background:#fff;
-  border:3px solid var(--sky);box-shadow:0 0 0 6px var(--sky-soft),var(--shadow)}
-.hero h1{font-size:2.2rem;margin:18px 0 2px;letter-spacing:.04em}
-.hero .handle{color:var(--sky-dark);font-weight:600;margin:0}
-.hero .tagline{color:var(--muted);margin:10px auto 0;max-width:32em}
-section{background:var(--card);border:1px solid var(--border);border-radius:20px;
-  box-shadow:var(--shadow);padding:26px 28px;margin-top:24px}
-section h2{font-size:1.15rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-section h2::before{content:"";width:10px;height:10px;border-radius:50%;
-  background:linear-gradient(135deg,#38bdf8,#0284c7);flex-shrink:0}
-section p{margin:8px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{background:var(--sky-soft);color:var(--sky-dark);border-radius:999px;
-  padding:4px 14px;font-size:.88rem;font-weight:600}
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
-.links a{display:block;text-align:center;text-decoration:none;font-weight:600;
-  color:var(--ink);background:var(--sky-soft);border:1px solid var(--border);
-  border-radius:14px;padding:12px 8px;transition:transform .12s ease,box-shadow .15s ease}
-.links a:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.community{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.community img.illust{width:160px;height:160px;border-radius:20px;object-fit:contain;background:#fff;
-  border:1px solid var(--border);box-shadow:var(--shadow)}
-.community .body{flex:1;min-width:240px}
-.btn{display:inline-block;margin-top:12px;text-decoration:none;color:#fff;font-weight:700;
-  background:linear-gradient(135deg,#38bdf8,#0284c7);border-radius:999px;padding:11px 26px;
-  box-shadow:0 6px 16px rgba(14,165,233,.28);transition:transform .12s ease}
-.btn:hover{transform:translateY(-2px)}
-.work{border-top:1px solid var(--border);padding:14px 0 4px}
-.work:first-of-type{border-top:none;padding-top:2px}
-.work h3{margin:0 0 4px;font-size:1rem}
-.work h3 a{color:var(--sky-dark);text-decoration:none}
-.work h3 a:hover{text-decoration:underline}
-.work p{color:var(--muted);font-size:.94rem;margin:2px 0 8px}
-.note{color:var(--muted);font-size:.88rem}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 64px;position:relative;z-index:1}
 
-html{scroll-behavior:smooth}
-body{transition:background-color .3s ease,color .3s ease}
-section{transition:transform .25s ease,box-shadow .25s ease,background-color .3s ease}
-section:hover{transform:translateY(-3px)}
-.chip{transition:transform .15s ease}
-.chip:hover{transform:translateY(-2px) scale(1.05)}
-.btn:active,.links a:active{transform:scale(.97)}
-.work h3 a{transition:color .15s ease}
-
-/* ページ内ナビ */
-nav.pagenav{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;gap:6px;
-  justify-content:center;margin:18px 0 4px;padding:8px;
-  background:var(--card);
-  background:color-mix(in srgb,var(--card) 82%,transparent);
-  border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-nav.pagenav a{color:var(--sky-dark);text-decoration:none;font-weight:600;font-size:.9rem;
-  padding:5px 14px;border-radius:999px;transition:background-color .15s ease,transform .15s ease}
-nav.pagenav a:hover{background:var(--sky-soft);transform:translateY(-1px)}
-section[id]{scroll-margin-top:84px}
-
-/* テーマ切替 */
-#theme-toggle{position:fixed;top:16px;right:16px;z-index:30;width:44px;height:44px;
-  border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--sky-dark);
-  font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);
-  transition:transform .2s ease,background-color .3s ease}
-#theme-toggle:hover{transform:rotate(20deg) scale(1.08)}
-
-/* スクロールで現れる */
-.js .reveal{opacity:0;transform:translateY(26px);
-  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
-.js .reveal.in{opacity:1;transform:none}
-
-/* ヒーローの桜の花びら */
-.hero{position:relative;overflow:hidden;border-radius:24px}
-.hero .petal{position:absolute;top:-24px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(251,207,232,.88) 55%,rgba(244,114,182,.55));
-  border-radius:120% 4% 120% 4%;
-  box-shadow:0 1px 4px rgba(219,39,119,.14);
-  animation:petal-fall linear infinite;will-change:transform,opacity}
-@keyframes petal-fall{
-  0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
-  8%{opacity:.95}
-  25%{transform:translate3d(16px,110px,0) rotate(95deg)}
-  50%{transform:translate3d(-12px,220px,0) rotate(190deg)}
-  75%{transform:translate3d(18px,330px,0) rotate(285deg);opacity:.8}
-  100%{transform:translate3d(-6px,460px,0) rotate(380deg);opacity:0}
+/* ===== ヒーロー：春の空 ===== */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  background:var(--hero-grad);
+  border:1px solid var(--border);border-radius:32px;
+  box-shadow:var(--shadow);
+  padding:52px 24px 0;
 }
-.hero .icon-wrap{position:relative;display:inline-block}
-.hero img.icon{cursor:pointer;position:relative;z-index:1}
+.hero .cloud{position:absolute;border-radius:999px;background:rgba(255,255,255,.75);
+  filter:blur(2px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+:root[data-theme="dark"] .hero .cloud{background:rgba(190,225,255,.14)}
+.hero .cloud.c1{width:190px;height:44px;top:34px;left:-40px}
+.hero .cloud.c2{width:140px;height:34px;top:96px;right:-30px;animation-duration:32s}
+.hero .cloud.c3{width:110px;height:28px;top:150px;left:12%;animation-duration:22s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(46px)}}
+
+.hero .icon-wrap{position:relative;display:inline-block;z-index:2}
+.hero .icon-ring{position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,#38bdf8,#bae6fd,#f9a8d4,#f472b6,#38bdf8);
+  animation:spin 14s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero img.icon{position:relative;z-index:1;display:block;width:168px;height:168px;
+  border-radius:50%;object-fit:cover;background:#fff;cursor:pointer;
+  border:5px solid #fff;box-shadow:0 12px 30px rgba(2,132,199,.25)}
 .hero img.icon.bounce{animation:bounce .55s cubic-bezier(.28,.84,.42,1)}
 @keyframes bounce{
   0%{transform:scale(1,1)} 25%{transform:scale(.88,1.12) translateY(-14px)}
   45%{transform:scale(1.08,.9)} 65%{transform:scale(.96,1.05) translateY(-5px)}
   100%{transform:scale(1,1)}
 }
-#tap-count{position:absolute;right:-8px;bottom:-4px;z-index:2;min-width:28px;height:28px;
-  padding:0 7px;border-radius:999px;background:linear-gradient(135deg,#38bdf8,#0284c7);
-  color:#fff;font-size:.8rem;font-weight:700;line-height:28px;text-align:center;
-  box-shadow:0 4px 10px rgba(14,165,233,.35);opacity:0;transform:scale(.5);
+#tap-count{position:absolute;right:-14px;bottom:-6px;z-index:3;min-width:30px;height:30px;
+  padding:0 8px;border-radius:999px;background:var(--grad);
+  color:#fff;font-size:.82rem;font-weight:700;line-height:30px;text-align:center;
+  box-shadow:0 4px 12px rgba(236,72,153,.35);opacity:0;transform:scale(.5);
   transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 #tap-count.show{opacity:1;transform:scale(1)}
+.hero h1{position:relative;z-index:2;font-size:2.5rem;margin:24px 0 0;letter-spacing:.06em;line-height:1.25;
+  background:linear-gradient(100deg,#0284c7,#38bdf8 40%,#ec4899);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#7dd3fc,#38bdf8 40%,#f9a8d4);
+  -webkit-background-clip:text;background-clip:text}
+.hero .handle{position:relative;z-index:2;color:var(--sky-deep);font-weight:700;margin:2px 0 0;letter-spacing:.05em}
+.hero .tagline{position:relative;z-index:2;color:var(--muted);margin:12px auto 0;max-width:32em}
+.hero .wave{display:block;width:calc(100% + 48px);margin:34px -24px -1px;height:56px}
 
+/* ===== ナビ ===== */
+nav.pagenav{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;gap:6px;
+  justify-content:center;margin:20px 0 4px;padding:8px;
+  background:var(--card);border:1px solid var(--border);border-radius:999px;
+  box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav.pagenav a{color:var(--sky-deep);text-decoration:none;font-weight:600;font-size:.9rem;
+  padding:5px 15px;border-radius:999px;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+nav.pagenav a:hover{background:var(--grad);color:#fff;transform:translateY(-1px)}
+section[id]{scroll-margin-top:86px}
+
+/* ===== セクションカード ===== */
+section{position:relative;background:var(--card);border:1px solid var(--border);
+  border-radius:26px;box-shadow:var(--shadow);padding:28px 30px;margin-top:24px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .25s ease,box-shadow .25s ease,background-color .3s ease;overflow:hidden}
+section::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
+section:hover{transform:translateY(-3px)}
+section h2{font-size:1.2rem;margin:2px 0 12px;display:flex;align-items:center;gap:11px;letter-spacing:.03em}
+section h2::before{content:"";width:15px;height:15px;flex-shrink:0;
+  background:linear-gradient(135deg,#fbcfe8,#f472b6);
+  border-radius:120% 4% 120% 4%;transform:rotate(-18deg);
+  box-shadow:0 2px 6px rgba(236,72,153,.35)}
+section p{margin:8px 0}
+
+/* チップ：水色と桜色を交互に */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.chip{border-radius:999px;padding:4px 15px;font-size:.88rem;font-weight:600;
+  transition:transform .15s ease}
+.chip:nth-child(odd){background:var(--sky-soft);color:var(--sky-deep);
+  border:1px solid rgba(56,189,248,.3)}
+.chip:nth-child(even){background:var(--sakura-soft);color:var(--sakura-deep);
+  border:1px solid rgba(244,114,182,.3)}
+.chip:hover{transform:translateY(-2px) scale(1.05)}
+
+/* SNSリンク */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin-top:8px}
+.links a{position:relative;display:block;text-align:center;text-decoration:none;font-weight:600;
+  color:var(--ink);border-radius:16px;padding:13px 8px;
+  background:linear-gradient(160deg,var(--sky-soft),var(--sakura-soft));
+  border:1px solid var(--border);
+  transition:transform .15s ease,box-shadow .18s ease,color .15s ease}
+.links a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(56,150,210,.2);color:var(--sky-deep)}
+.links a:active{transform:scale(.97)}
+
+/* コミュニティ */
+.community{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.community img.illust{width:164px;height:164px;border-radius:22px;object-fit:contain;background:#fff;
+  border:2px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;
+  box-shadow:var(--shadow)}
+.community .body{flex:1;min-width:240px}
+.btn{display:inline-block;margin-top:14px;text-decoration:none;color:#fff;font-weight:700;
+  background:var(--grad);background-size:160% 100%;background-position:0% 0;
+  border-radius:999px;padding:12px 28px;
+  box-shadow:0 8px 20px rgba(56,150,210,.32);
+  transition:transform .15s ease,background-position .35s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);background-position:100% 0;
+  box-shadow:0 12px 26px rgba(236,72,153,.32)}
+.btn:active{transform:scale(.97)}
+
+/* 制作物 */
+.work{border-top:1px dashed var(--border);padding:15px 0 4px}
+.work:first-of-type{border-top:none;padding-top:2px}
+.work h3{margin:0 0 4px;font-size:1rem}
+.work h3 a{color:var(--sky-deep);text-decoration:none;transition:color .15s ease}
+.work h3 a:hover{color:var(--sakura-deep);text-decoration:underline}
+.work p{color:var(--muted);font-size:.94rem;margin:2px 0 8px}
+
+/* テーマ切替 */
+#theme-toggle{position:fixed;top:16px;right:16px;z-index:30;width:46px;height:46px;
+  border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--sky-deep);
+  font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .2s ease,background-color .3s ease}
+#theme-toggle:hover{transform:rotate(20deg) scale(1.08)}
+
+/* スクロールで現れる */
+.js .reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* 画面全体に舞う桜の花びら */
+.petal-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-4vh;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(251,207,232,.9) 55%,rgba(244,114,182,.6));
+  border-radius:120% 4% 120% 4%;
+  box-shadow:0 1px 5px rgba(219,39,119,.16);
+  animation:petal-fall linear infinite;will-change:transform,opacity}
+@keyframes petal-fall{
+  0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
+  7%{opacity:.95}
+  25%{transform:translate3d(var(--sway,3vw),26vh,0) rotate(110deg)}
+  50%{transform:translate3d(calc(var(--sway,3vw) * -0.7),52vh,0) rotate(215deg)}
+  75%{transform:translate3d(var(--sway,3vw),78vh,0) rotate(320deg);opacity:.85}
+  100%{transform:translate3d(calc(var(--sway,3vw) * -0.4),106vh,0) rotate(430deg);opacity:0}
+}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:38px}
+footer .sakura-line{display:block;margin:0 auto 10px;width:120px;height:3px;border-radius:999px;background:var(--grad)}
+
+@media (max-width:560px){
+  .wrap{padding:16px 14px 52px}
+  .hero{padding:40px 18px 0;border-radius:26px}
+  .hero img.icon{width:140px;height:140px}
+  .hero h1{font-size:2.1rem}
+  section{padding:24px 20px;border-radius:22px}
+  .community{justify-content:center;text-align:left}
+  .community img.illust{width:148px;height:148px}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .reveal{opacity:1;transform:none}
-  .hero .petal{display:none}
+  .petal-layer{display:none}
 }
-footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
 </style>
 </head>
 <body>
 <button id="theme-toggle" type="button" aria-label="ライト／ダーク切替"></button>
+<div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
 <div class="wrap">
 
   <header class="hero">
-    <span class="icon-wrap"><img class="icon" id="hero-icon" src="images/icon.png" alt="けいのアイコン" title="押してみて"><span id="tap-count" aria-live="polite"></span></span>
+    <span class="cloud c1" aria-hidden="true"></span>
+    <span class="cloud c2" aria-hidden="true"></span>
+    <span class="cloud c3" aria-hidden="true"></span>
+    <span class="icon-wrap"><span class="icon-ring" aria-hidden="true"></span><img class="icon" id="hero-icon" src="images/icon.png" alt="けいのアイコン" title="押してみて"><span id="tap-count" aria-live="polite"></span></span>
     <h1>けい</h1>
     <p class="handle">@kei_6p2</p>
     <p class="tagline">ゲームとアニメが好きで、思いついたら小さなツールやBotを作ってしまう人です。</p>
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="wave-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/>
+          <stop offset=".55" stop-color="#ffffff" stop-opacity=".65"/>
+          <stop offset="1" stop-color="#f9a8d4" stop-opacity=".45"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#wave-grad)" d="M0,52 C240,96 480,8 720,44 C960,80 1200,16 1440,52 L1440,90 L0,90 Z"/>
+      <path fill="rgba(255,255,255,.55)" d="M0,68 C260,100 520,34 780,62 C1040,90 1240,44 1440,68 L1440,90 L0,90 Z"/>
+    </svg>
   </header>
 
   <nav class="pagenav" aria-label="ページ内ナビゲーション">
@@ -218,8 +303,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
     </div>
   </section>
 
-
-  <footer>© けい（kei_6p2） / kei6p2.com</footer>
+  <footer><span class="sakura-line" aria-hidden="true"></span>© けい（kei_6p2） / kei6p2.com</footer>
 </div>
 
 <script>
@@ -251,20 +335,20 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
     targets.forEach(function(el){ io.observe(el); });
   }
 
-  // ヒーローの桜の花びら（18枚、回転しながらゆっくり落ちる）
+  // 画面全体に舞う桜の花びら（22枚、横揺れしながらゆっくり落ちる）
   if (!reduced) {
-    var hero = document.querySelector(".hero");
-    for (var i = 0; i < 18; i++) {
+    var layer = document.getElementById("petal-layer");
+    for (var i = 0; i < 22; i++) {
       var p = document.createElement("span");
       p.className = "petal";
-      var size = 9 + Math.random() * 9;
+      var size = 9 + Math.random() * 10;
       p.style.width = size.toFixed(0) + "px";
       p.style.height = (size * 0.82).toFixed(0) + "px";
-      p.style.left = (Math.random() * 97).toFixed(1) + "%";
-      p.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
-      p.style.animationDuration = (9 + Math.random() * 7).toFixed(1) + "s";
-      p.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
-      hero.appendChild(p);
+      p.style.left = (Math.random() * 98).toFixed(1) + "%";
+      p.style.setProperty("--sway", (2 + Math.random() * 4).toFixed(1) + "vw");
+      p.style.animationDuration = (11 + Math.random() * 9).toFixed(1) + "s";
+      p.style.animationDelay = (-Math.random() * 18).toFixed(1) + "s";
+      layer.appendChild(p);
     }
   }
 
