@@ -113,16 +113,20 @@ section[id]{scroll-margin-top:84px}
   transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
 .js .reveal.in{opacity:1;transform:none}
 
-/* ヒーローの泡 */
+/* ヒーローの桜の花びら */
 .hero{position:relative;overflow:hidden;border-radius:24px}
-.hero .bubble{position:absolute;bottom:-40px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(125,211,252,.35) 55%,rgba(56,189,248,.12));
-  border:1px solid rgba(125,211,252,.45);animation:rise linear infinite}
-@keyframes rise{
-  0%{transform:translateY(0) translateX(0);opacity:0}
-  12%{opacity:.85}
-  85%{opacity:.6}
-  100%{transform:translateY(-420px) translateX(18px);opacity:0}
+.hero .petal{position:absolute;top:-24px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(251,207,232,.88) 55%,rgba(244,114,182,.55));
+  border-radius:120% 4% 120% 4%;
+  box-shadow:0 1px 4px rgba(219,39,119,.14);
+  animation:petal-fall linear infinite;will-change:transform,opacity}
+@keyframes petal-fall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+  8%{opacity:.95}
+  25%{transform:translate3d(16px,110px,0) rotate(95deg)}
+  50%{transform:translate3d(-12px,220px,0) rotate(190deg)}
+  75%{transform:translate3d(18px,330px,0) rotate(285deg);opacity:.8}
+  100%{transform:translate3d(-6px,460px,0) rotate(380deg);opacity:0}
 }
 .hero .icon-wrap{position:relative;display:inline-block}
 .hero img.icon{cursor:pointer;position:relative;z-index:1}
@@ -143,7 +147,7 @@ section[id]{scroll-margin-top:84px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .reveal{opacity:1;transform:none}
-  .hero .bubble{display:none}
+  .hero .petal{display:none}
 }
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
 </style>
@@ -247,18 +251,20 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
     targets.forEach(function(el){ io.observe(el); });
   }
 
-  // ヒーローの泡（控えめに12個）
+  // ヒーローの桜の花びら（18枚、回転しながらゆっくり落ちる）
   if (!reduced) {
     var hero = document.querySelector(".hero");
-    for (var i = 0; i < 12; i++) {
-      var b = document.createElement("span");
-      b.className = "bubble";
-      var size = 8 + Math.random() * 26;
-      b.style.width = b.style.height = size.toFixed(0) + "px";
-      b.style.left = (Math.random() * 96).toFixed(1) + "%";
-      b.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + "s";
-      b.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
-      hero.appendChild(b);
+    for (var i = 0; i < 18; i++) {
+      var p = document.createElement("span");
+      p.className = "petal";
+      var size = 9 + Math.random() * 9;
+      p.style.width = size.toFixed(0) + "px";
+      p.style.height = (size * 0.82).toFixed(0) + "px";
+      p.style.left = (Math.random() * 97).toFixed(1) + "%";
+      p.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+      p.style.animationDuration = (9 + Math.random() * 7).toFixed(1) + "s";
+      p.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+      hero.appendChild(p);
     }
   }
 
